@@ -1,0 +1,1085 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "flightradar24.Flightradar24ResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "type": "object"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/flightradar24/aircraft": {
+      "get": {
+        "description": "Returns the Flightradar24 aviation-data page for one aircraft registration as the page's own JSON: aircraft model, type code, ICAO 24-bit address, operator and airline, photos, and the recent flight history rows the page shows (the last 7 days without an account), each leg with its origin, destination, scheduled, estimated and actual times, status and flight id for the flight route. Fields the site keeps behind a paid plan (MSN, age, first flight) come back null with a withheld flag.",
+        "operationId": "flightradar24-aircraft",
+        "parameters": [
+          {
+            "description": "Aircraft registration such as N661UA, D-AIUC or G-EUUU (2 to 12 letters, digits and hyphens, case-insensitive).",
+            "in": "query",
+            "name": "registration",
+            "required": true,
+            "type": "string",
+            "x-example": "N661UA"
+          },
+          {
+            "description": "Show the history up to this day, written YYYY-MM-DD; a day outside the available window is clamped to the nearest covered day.",
+            "in": "query",
+            "name": "date",
+            "type": "string",
+            "x-example": "2026-12-03"
+          },
+          {
+            "description": "1-based page number of the history rows; meta.hasMore says whether another page exists.",
+            "in": "query",
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/flightradar24.Flightradar24ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Flightradar24 aircraft page by registration",
+        "tags": [
+          "flightradar24"
+        ]
+      }
+    },
+    "/flightradar24/aircraft/families": {
+      "get": {
+        "description": "Returns Flightradar24's aircraft production list index as the page's own JSON: the aircraft families (Airbus A320 family, Boeing 737, Embraer E-Jets and so on) with their code, slug, name, manufacturer, aircraft count and a photo. The per-family airframe registers are not exposed; look up one airframe with the aircraft route.",
+        "operationId": "flightradar24-aircraft-families",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/flightradar24.Flightradar24ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Flightradar24 aircraft families",
+        "tags": [
+          "flightradar24"
+        ]
+      }
+    },
+    "/flightradar24/airline": {
+      "get": {
+        "description": "Returns the Flightradar24 aviation-data overview page for one airline as the page's own JSON: name, IATA and ICAO codes, flights in the last week, busiest and longest routes, the fleet grouped by aircraft type with counts and photos, rating and a sample of passenger reviews. The airline slug is the ICAO code (ual, rch) or the IATA and ICAO codes joined by a hyphen (ua-ual); every row of the airlines route carries its slug in url, and the search route (operator results) and the aircraft route (airline.url) return them too. The per-aircraft fleet listing is not included.",
+        "operationId": "flightradar24-airline",
+        "parameters": [
+          {
+            "description": "Airline slug: the ICAO code (ual, rch) or the IATA code, a hyphen and the ICAO code (ua-ual, lh-dlh), case-insensitive; the url of every row of the airlines route is a valid slug.",
+            "in": "query",
+            "name": "airline",
+            "required": true,
+            "type": "string",
+            "x-example": "ua-ual"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/flightradar24.Flightradar24ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Flightradar24 airline overview page",
+        "tags": [
+          "flightradar24"
+        ]
+      }
+    },
+    "/flightradar24/airlines": {
+      "get": {
+        "description": "Returns Flightradar24's airline directory page as the page's own JSON: every airline (about 2,200) with its id, name, IATA and ICAO codes, logo, rating and aircraft count, the airline slug (the lower-case IATA and ICAO code joined by a hyphen, such as ua-ual) in each row's url for the airline route, plus the largest fleets and the best-rated airlines.",
+        "operationId": "flightradar24-airlines",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/flightradar24.Flightradar24ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Flightradar24 airlines",
+        "tags": [
+          "flightradar24"
+        ]
+      }
+    },
+    "/flightradar24/airport": {
+      "get": {
+        "description": "Returns airport details, weather, runways, scheduled arrivals or departures and route statistics for one IATA or ICAO code from Flightradar24's common/v1/airport.json endpoint, selected with the plugin parameter.",
+        "operationId": "flightradar24-airport",
+        "parameters": [
+          {
+            "description": "Airport IATA or ICAO code such as JFK or KJFK.",
+            "in": "query",
+            "name": "code",
+            "required": true,
+            "type": "string",
+            "x-example": "JFK"
+          },
+          {
+            "description": "Comma-separated data blocks to include; omit for every block.",
+            "enum": [
+              "details",
+              "flightdiary",
+              "schedule",
+              "weather",
+              "runways",
+              "satelliteImage",
+              "scheduledRoutesStatistics"
+            ],
+            "in": "query",
+            "name": "plugin",
+            "type": "string"
+          },
+          {
+            "description": "Scale of the satellite image block (the plugin must be requested or omitted).",
+            "enum": [
+              "1",
+              "2",
+              "4"
+            ],
+            "in": "query",
+            "name": "satellite_scale",
+            "type": "string"
+          },
+          {
+            "description": "Which schedule the schedule plugin returns.",
+            "enum": [
+              "arrivals",
+              "departures"
+            ],
+            "in": "query",
+            "name": "schedule_mode",
+            "type": "string"
+          },
+          {
+            "description": "Unix timestamp the schedule is anchored at.",
+            "in": "query",
+            "minimum": 0,
+            "name": "schedule_timestamp",
+            "type": "integer"
+          },
+          {
+            "description": "1-based schedule page.",
+            "in": "query",
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "description": "Schedule rows per page, 1 to 100.",
+            "in": "query",
+            "maximum": 100,
+            "minimum": 1,
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/flightradar24.Flightradar24ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Flightradar24 airport page",
+        "tags": [
+          "flightradar24"
+        ]
+      }
+    },
+    "/flightradar24/airport/overview": {
+      "get": {
+        "description": "Returns the Flightradar24 aviation-data page for one airport as the page's own JSON: the airport record, weather, the live departures, arrivals and on-ground boards, today's delay statistics and delay index, top routes, closest airports, about text with top destinations, review score, distribution and recent reviews, photos and runway details when the site shows them. Use the airport route for the schedule API with paging and the plugin blocks.",
+        "operationId": "flightradar24-airport-overview",
+        "parameters": [
+          {
+            "description": "Airport IATA or ICAO code such as JFK or KJFK (3 or 4 letters or digits, case-insensitive).",
+            "in": "query",
+            "name": "code",
+            "required": true,
+            "type": "string",
+            "x-example": "JFK"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/flightradar24.Flightradar24ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Flightradar24 airport overview page",
+        "tags": [
+          "flightradar24"
+        ]
+      }
+    },
+    "/flightradar24/airports": {
+      "get": {
+        "description": "Returns Flightradar24's airport directory page as the page's own JSON: the busiest and the best-rated airports and every country that has airports (about 228) with its id, upper-case name and airport count. The country route takes the country slug, which is the lower-case English name with spaces and punctuation turned into single hyphens (united-states, myanmar-burma).",
+        "operationId": "flightradar24-airports",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/flightradar24.Flightradar24ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Flightradar24 airports by country",
+        "tags": [
+          "flightradar24"
+        ]
+      }
+    },
+    "/flightradar24/airports/country": {
+      "get": {
+        "description": "Returns the Flightradar24 airport list page for one country, or for one state or region of it, as the page's own JSON: the country and state records, the airports with their id, name, city, IATA and ICAO codes and flight counts (large countries list their states first, each with its airport count and url), the busiest and best-rated airports and airport images. The country slug is the lower-case English name with spaces and punctuation turned into single hyphens (united-states, ivory-coast, myanmar-burma); the airports route lists every country name. A state slug is a state code returned in the country page's states list (ak, al, ca).",
+        "operationId": "flightradar24-airports-country",
+        "parameters": [
+          {
+            "description": "Country slug: the lower-case English country name with each run of spaces and punctuation as one hyphen, such as united-states or ivory-coast.",
+            "in": "query",
+            "name": "country",
+            "required": true,
+            "type": "string",
+            "x-example": "united-states"
+          },
+          {
+            "description": "State or region slug taken from the country page's states list, such as ak or ca; omit for the whole country.",
+            "in": "query",
+            "name": "state",
+            "type": "string",
+            "x-example": "ak"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/flightradar24.Flightradar24ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Flightradar24 airports in a country or state",
+        "tags": [
+          "flightradar24"
+        ]
+      }
+    },
+    "/flightradar24/airports/disruptions": {
+      "get": {
+        "description": "Returns Flightradar24's airport disruption page as the page's own JSON: the ten airports with the worst delay index for the chosen continent, period and board, each with its airport record, weather and delay figures, and (for the live period) the delay index of every airport in scope. The page echoes the applied filters in filters.",
+        "operationId": "flightradar24-airport-disruptions",
+        "parameters": [
+          {
+            "description": "Continent to rank.",
+            "enum": [
+              "worldwide",
+              "europe",
+              "north-america",
+              "south-america",
+              "asia",
+              "africa",
+              "oceania",
+              "antarctica"
+            ],
+            "in": "query",
+            "name": "continent",
+            "type": "string",
+            "x-example": "europe"
+          },
+          {
+            "description": "Which day to rank; the live ranking is the default.",
+            "enum": [
+              "live",
+              "today",
+              "yesterday",
+              "tomorrow"
+            ],
+            "in": "query",
+            "name": "period",
+            "type": "string"
+          },
+          {
+            "description": "Which board to rank.",
+            "enum": [
+              "arrivals",
+              "departures",
+              "both"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string"
+          },
+          {
+            "description": "Whether to include the delay index of every airport in scope (live period only); false returns null for it.",
+            "in": "query",
+            "name": "indices",
+            "type": "boolean"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/flightradar24.Flightradar24ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Flightradar24 airport disruption rankings",
+        "tags": [
+          "flightradar24"
+        ]
+      }
+    },
+    "/flightradar24/airports/traffic-stats": {
+      "get": {
+        "description": "Returns the busiest airports with their daily and hourly flight counts from Flightradar24's airports/traffic-stats endpoint; limit sets how many airports are returned.",
+        "operationId": "flightradar24-airport-traffic-stats",
+        "parameters": [
+          {
+            "description": "Number of airports to return, 1 to 1000 (default is a short list).",
+            "in": "query",
+            "maximum": 1000,
+            "minimum": 1,
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/flightradar24.Flightradar24ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Flightradar24 airport traffic statistics",
+        "tags": [
+          "flightradar24"
+        ]
+      }
+    },
+    "/flightradar24/flight": {
+      "get": {
+        "description": "Returns the detail record for one flight id from Flightradar24's clickhandler endpoint: status, aircraft, airline, airports, times and the position trail. Flight ids are short-lived and come from the search route (live results), the flights route or the aircraft route.",
+        "operationId": "flightradar24-flight",
+        "parameters": [
+          {
+            "description": "Hexadecimal Flightradar24 flight id such as 42dd0709. Ids are short-lived: take a current one from the search route (results with type live), from the flights route (rows with an id) or from the aircraft route (flights[].flightId of landed legs).",
+            "in": "query",
+            "name": "flight",
+            "required": true,
+            "type": "string",
+            "x-example": "42dd0709"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/flightradar24.Flightradar24ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get one Flightradar24 flight",
+        "tags": [
+          "flightradar24"
+        ]
+      }
+    },
+    "/flightradar24/flights": {
+      "get": {
+        "description": "Returns the paginated flight history and schedule rows for one flight number or aircraft registration from Flightradar24's common/v1/flight/list.json endpoint, including aircraft info when the upstream has it.",
+        "operationId": "flightradar24-flights",
+        "parameters": [
+          {
+            "description": "Flight number such as UA1 or aircraft registration such as N661UA.",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string",
+            "x-example": "UA1"
+          },
+          {
+            "description": "Whether query is a flight number (flight) or an aircraft registration (reg).",
+            "enum": [
+              "flight",
+              "reg"
+            ],
+            "in": "query",
+            "name": "fetch_by",
+            "required": true,
+            "type": "string",
+            "x-example": "flight"
+          },
+          {
+            "description": "1-based page number; the response page.more flag says whether another page exists.",
+            "in": "query",
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "description": "Rows per page, 1 to 100.",
+            "in": "query",
+            "maximum": 100,
+            "minimum": 1,
+            "name": "limit",
+            "type": "integer",
+            "x-example": 3
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/flightradar24.Flightradar24ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Flightradar24 flights by flight number or registration",
+        "tags": [
+          "flightradar24"
+        ]
+      }
+    },
+    "/flightradar24/flights/history": {
+      "get": {
+        "description": "Returns the Flightradar24 aviation-data page for one flight number as the page's own JSON: the airline, the flight's recent and upcoming scheduled legs (the last 7 days without an account plus the days ahead) with times, status, origin, destination and aircraft, the live flight when one is airborne, route information and paging metadata. date pages to a day; a date outside the window is clamped to the nearest day it covers. Use the flights route for the API view of the same history.",
+        "operationId": "flightradar24-flight-history",
+        "parameters": [
+          {
+            "description": "Flight number such as UA1, BA117 or LH400 (2 to 8 letters or digits, case-insensitive).",
+            "in": "query",
+            "name": "number",
+            "required": true,
+            "type": "string",
+            "x-example": "UA1"
+          },
+          {
+            "description": "Show the history up to this day, written YYYY-MM-DD; a day outside the available window is clamped to the nearest covered day.",
+            "in": "query",
+            "name": "date",
+            "type": "string",
+            "x-example": "2026-12-03"
+          },
+          {
+            "description": "1-based page number; the meta.hasMore flag says whether another page exists.",
+            "in": "query",
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/flightradar24.Flightradar24ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Flightradar24 flight history by flight number",
+        "tags": [
+          "flightradar24"
+        ]
+      }
+    },
+    "/flightradar24/search": {
+      "get": {
+        "description": "Returns the website search results for a flight number, callsign, registration, airport code or operator name from Flightradar24's v1/search/web/find endpoint, with live flight ids usable on the flight route.",
+        "operationId": "flightradar24-find",
+        "parameters": [
+          {
+            "description": "Search text such as UA1, a registration, an airport code or an operator name.",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string",
+            "x-example": "UA1"
+          },
+          {
+            "description": "Maximum results to return, 1 to 100.",
+            "in": "query",
+            "maximum": 100,
+            "minimum": 1,
+            "name": "limit",
+            "type": "integer",
+            "x-example": 5
+          },
+          {
+            "description": "Restrict results to one result type.",
+            "enum": [
+              "airport",
+              "operator",
+              "live",
+              "schedule",
+              "aircraft"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/flightradar24.Flightradar24ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Flightradar24 flights, airports and operators",
+        "tags": [
+          "flightradar24"
+        ]
+      }
+    },
+    "/flightradar24/statistics": {
+      "get": {
+        "description": "Returns Flightradar24's flight statistics page as the page's own JSON: the daily number of flights tracked worldwide since the start of the year (and earlier years for comparison) as chart series of millisecond timestamp and flight count pairs.",
+        "operationId": "flightradar24-statistics",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/flightradar24.Flightradar24ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Flightradar24 flight tracking statistics",
+        "tags": [
+          "flightradar24"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "flightradar24"
+    }
+  ]
+}

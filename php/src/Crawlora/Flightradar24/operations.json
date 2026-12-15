@@ -1,0 +1,781 @@
+{
+  "platform": "flightradar24",
+  "operationCount": 15,
+  "operationIds": [
+    "flightradar24-aircraft",
+    "flightradar24-aircraft-families",
+    "flightradar24-airline",
+    "flightradar24-airlines",
+    "flightradar24-airport",
+    "flightradar24-airport-disruptions",
+    "flightradar24-airport-overview",
+    "flightradar24-airport-traffic-stats",
+    "flightradar24-airports",
+    "flightradar24-airports-country",
+    "flightradar24-find",
+    "flightradar24-flight",
+    "flightradar24-flight-history",
+    "flightradar24-flights",
+    "flightradar24-statistics"
+  ],
+  "methods": {
+    "aircraft": "flightradar24-aircraft",
+    "aircraft_families": "flightradar24-aircraft-families",
+    "airline": "flightradar24-airline",
+    "airlines": "flightradar24-airlines",
+    "airport": "flightradar24-airport",
+    "airport_overview": "flightradar24-airport-overview",
+    "airports": "flightradar24-airports",
+    "airports_country": "flightradar24-airports-country",
+    "airport_disruptions": "flightradar24-airport-disruptions",
+    "airport_traffic_stats": "flightradar24-airport-traffic-stats",
+    "flight": "flightradar24-flight",
+    "flights": "flightradar24-flights",
+    "flight_history": "flightradar24-flight-history",
+    "find": "flightradar24-find",
+    "statistics": "flightradar24-statistics"
+  },
+  "operations": {
+    "flightradar24-aircraft": {
+      "id": "flightradar24-aircraft",
+      "method": "GET",
+      "path": "/flightradar24/aircraft",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "registration",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "date",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Aircraft registration such as N661UA, D-AIUC or G-EUUU (2 to 12 letters, digits and hyphens, case-insensitive).",
+          "in": "query",
+          "name": "registration",
+          "required": true,
+          "type": "string",
+          "x-example": "N661UA"
+        },
+        {
+          "description": "Show the history up to this day, written YYYY-MM-DD; a day outside the available window is clamped to the nearest covered day.",
+          "in": "query",
+          "name": "date",
+          "type": "string",
+          "x-example": "2026-12-03"
+        },
+        {
+          "description": "1-based page number of the history rows; meta.hasMore says whether another page exists.",
+          "in": "query",
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "flightradar24-aircraft-families": {
+      "id": "flightradar24-aircraft-families",
+      "method": "GET",
+      "path": "/flightradar24/aircraft/families",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "flightradar24-airline": {
+      "id": "flightradar24-airline",
+      "method": "GET",
+      "path": "/flightradar24/airline",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "airline",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Airline slug: the ICAO code (ual, rch) or the IATA code, a hyphen and the ICAO code (ua-ual, lh-dlh), case-insensitive; the url of every row of the airlines route is a valid slug.",
+          "in": "query",
+          "name": "airline",
+          "required": true,
+          "type": "string",
+          "x-example": "ua-ual"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "flightradar24-airlines": {
+      "id": "flightradar24-airlines",
+      "method": "GET",
+      "path": "/flightradar24/airlines",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "flightradar24-airport": {
+      "id": "flightradar24-airport",
+      "method": "GET",
+      "path": "/flightradar24/airport",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "code",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "plugin",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "details",
+            "flightdiary",
+            "schedule",
+            "weather",
+            "runways",
+            "satelliteImage",
+            "scheduledRoutesStatistics"
+          ]
+        },
+        {
+          "name": "satellite_scale",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "1",
+            "2",
+            "4"
+          ]
+        },
+        {
+          "name": "schedule_mode",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "arrivals",
+            "departures"
+          ]
+        },
+        {
+          "name": "schedule_timestamp",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Airport IATA or ICAO code such as JFK or KJFK.",
+          "in": "query",
+          "name": "code",
+          "required": true,
+          "type": "string",
+          "x-example": "JFK"
+        },
+        {
+          "description": "Comma-separated data blocks to include; omit for every block.",
+          "enum": [
+            "details",
+            "flightdiary",
+            "schedule",
+            "weather",
+            "runways",
+            "satelliteImage",
+            "scheduledRoutesStatistics"
+          ],
+          "in": "query",
+          "name": "plugin",
+          "type": "string"
+        },
+        {
+          "description": "Scale of the satellite image block (the plugin must be requested or omitted).",
+          "enum": [
+            "1",
+            "2",
+            "4"
+          ],
+          "in": "query",
+          "name": "satellite_scale",
+          "type": "string"
+        },
+        {
+          "description": "Which schedule the schedule plugin returns.",
+          "enum": [
+            "arrivals",
+            "departures"
+          ],
+          "in": "query",
+          "name": "schedule_mode",
+          "type": "string"
+        },
+        {
+          "description": "Unix timestamp the schedule is anchored at.",
+          "in": "query",
+          "minimum": 0,
+          "name": "schedule_timestamp",
+          "type": "integer"
+        },
+        {
+          "description": "1-based schedule page.",
+          "in": "query",
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "description": "Schedule rows per page, 1 to 100.",
+          "in": "query",
+          "maximum": 100,
+          "minimum": 1,
+          "name": "limit",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "flightradar24-airport-overview": {
+      "id": "flightradar24-airport-overview",
+      "method": "GET",
+      "path": "/flightradar24/airport/overview",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "code",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Airport IATA or ICAO code such as JFK or KJFK (3 or 4 letters or digits, case-insensitive).",
+          "in": "query",
+          "name": "code",
+          "required": true,
+          "type": "string",
+          "x-example": "JFK"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "flightradar24-airports": {
+      "id": "flightradar24-airports",
+      "method": "GET",
+      "path": "/flightradar24/airports",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "flightradar24-airports-country": {
+      "id": "flightradar24-airports-country",
+      "method": "GET",
+      "path": "/flightradar24/airports/country",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "state",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Country slug: the lower-case English country name with each run of spaces and punctuation as one hyphen, such as united-states or ivory-coast.",
+          "in": "query",
+          "name": "country",
+          "required": true,
+          "type": "string",
+          "x-example": "united-states"
+        },
+        {
+          "description": "State or region slug taken from the country page's states list, such as ak or ca; omit for the whole country.",
+          "in": "query",
+          "name": "state",
+          "type": "string",
+          "x-example": "ak"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "flightradar24-airport-disruptions": {
+      "id": "flightradar24-airport-disruptions",
+      "method": "GET",
+      "path": "/flightradar24/airports/disruptions",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "continent",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "worldwide",
+            "europe",
+            "north-america",
+            "south-america",
+            "asia",
+            "africa",
+            "oceania",
+            "antarctica"
+          ]
+        },
+        {
+          "name": "period",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "live",
+            "today",
+            "yesterday",
+            "tomorrow"
+          ]
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "arrivals",
+            "departures",
+            "both"
+          ]
+        },
+        {
+          "name": "indices",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Continent to rank.",
+          "enum": [
+            "worldwide",
+            "europe",
+            "north-america",
+            "south-america",
+            "asia",
+            "africa",
+            "oceania",
+            "antarctica"
+          ],
+          "in": "query",
+          "name": "continent",
+          "type": "string",
+          "x-example": "europe"
+        },
+        {
+          "description": "Which day to rank; the live ranking is the default.",
+          "enum": [
+            "live",
+            "today",
+            "yesterday",
+            "tomorrow"
+          ],
+          "in": "query",
+          "name": "period",
+          "type": "string"
+        },
+        {
+          "description": "Which board to rank.",
+          "enum": [
+            "arrivals",
+            "departures",
+            "both"
+          ],
+          "in": "query",
+          "name": "type",
+          "type": "string"
+        },
+        {
+          "description": "Whether to include the delay index of every airport in scope (live period only); false returns null for it.",
+          "in": "query",
+          "name": "indices",
+          "type": "boolean"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "flightradar24-airport-traffic-stats": {
+      "id": "flightradar24-airport-traffic-stats",
+      "method": "GET",
+      "path": "/flightradar24/airports/traffic-stats",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Number of airports to return, 1 to 1000 (default is a short list).",
+          "in": "query",
+          "maximum": 1000,
+          "minimum": 1,
+          "name": "limit",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "flightradar24-flight": {
+      "id": "flightradar24-flight",
+      "method": "GET",
+      "path": "/flightradar24/flight",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "flight",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Hexadecimal Flightradar24 flight id such as 42dd0709. Ids are short-lived: take a current one from the search route (results with type live), from the flights route (rows with an id) or from the aircraft route (flights[].flightId of landed legs).",
+          "in": "query",
+          "name": "flight",
+          "required": true,
+          "type": "string",
+          "x-example": "42dd0709"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "flightradar24-flights": {
+      "id": "flightradar24-flights",
+      "method": "GET",
+      "path": "/flightradar24/flights",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "fetch_by",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "flight",
+            "reg"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Flight number such as UA1 or aircraft registration such as N661UA.",
+          "in": "query",
+          "name": "query",
+          "required": true,
+          "type": "string",
+          "x-example": "UA1"
+        },
+        {
+          "description": "Whether query is a flight number (flight) or an aircraft registration (reg).",
+          "enum": [
+            "flight",
+            "reg"
+          ],
+          "in": "query",
+          "name": "fetch_by",
+          "required": true,
+          "type": "string",
+          "x-example": "flight"
+        },
+        {
+          "description": "1-based page number; the response page.more flag says whether another page exists.",
+          "in": "query",
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "description": "Rows per page, 1 to 100.",
+          "in": "query",
+          "maximum": 100,
+          "minimum": 1,
+          "name": "limit",
+          "type": "integer",
+          "x-example": 3
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "flightradar24-flight-history": {
+      "id": "flightradar24-flight-history",
+      "method": "GET",
+      "path": "/flightradar24/flights/history",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "number",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "date",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Flight number such as UA1, BA117 or LH400 (2 to 8 letters or digits, case-insensitive).",
+          "in": "query",
+          "name": "number",
+          "required": true,
+          "type": "string",
+          "x-example": "UA1"
+        },
+        {
+          "description": "Show the history up to this day, written YYYY-MM-DD; a day outside the available window is clamped to the nearest covered day.",
+          "in": "query",
+          "name": "date",
+          "type": "string",
+          "x-example": "2026-12-03"
+        },
+        {
+          "description": "1-based page number; the meta.hasMore flag says whether another page exists.",
+          "in": "query",
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "flightradar24-find": {
+      "id": "flightradar24-find",
+      "method": "GET",
+      "path": "/flightradar24/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "airport",
+            "operator",
+            "live",
+            "schedule",
+            "aircraft"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Search text such as UA1, a registration, an airport code or an operator name.",
+          "in": "query",
+          "name": "query",
+          "required": true,
+          "type": "string",
+          "x-example": "UA1"
+        },
+        {
+          "description": "Maximum results to return, 1 to 100.",
+          "in": "query",
+          "maximum": 100,
+          "minimum": 1,
+          "name": "limit",
+          "type": "integer",
+          "x-example": 5
+        },
+        {
+          "description": "Restrict results to one result type.",
+          "enum": [
+            "airport",
+            "operator",
+            "live",
+            "schedule",
+            "aircraft"
+          ],
+          "in": "query",
+          "name": "type",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "flightradar24-statistics": {
+      "id": "flightradar24-statistics",
+      "method": "GET",
+      "path": "/flightradar24/statistics",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}

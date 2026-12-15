@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crawlora-flightradar24"
+version = "0.1.0"
+description = "Python client for Crawlora's hosted Flightradar24 API. Access flight search and history, airline and aircraft details, airport disruptions, and traffic statistics."
+readme = "README.md"
+keywords = ["crawlora", "api-client", "sdk", "web-scraping", "scraping-api", "flightradar24", "flightradar24-api", "flightradar24-scraper", "flightradar24-data", "flightradar24-flight-search-history", "flightradar24-airline-aircraft-details", "flightradar24-airport-disruptions", "flightradar24-traffic-statistics"]
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Crawlora" }]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Typing :: Typed",
+]
+dependencies = ["typing-extensions>=4.7; python_version < '3.11'"]
+
+[project.optional-dependencies]
+async = ["httpx>=0.27"]
+test = ["mypy>=1.11", "pytest>=8"]
+
+[project.urls]
+Homepage = "https://crawlora.net/?utm_source=pypi&utm_medium=referral&utm_campaign=platform-clients&utm_content=flightradar24-python-homepage"
+Documentation = "https://crawlora.net/docs?utm_source=pypi&utm_medium=referral&utm_campaign=platform-clients&utm_content=flightradar24-python-api-docs"
+Repository = "https://github.com/Crawlora-org/crawlora-flightradar24"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["crawlora_flightradar24"]
+
+[tool.setuptools.package-data]
+"crawlora_flightradar24" = ["py.typed", "*.pyi"]
